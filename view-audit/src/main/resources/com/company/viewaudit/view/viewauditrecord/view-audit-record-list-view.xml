@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      xmlns:c="http://jmix.io/schema/flowui/jpql-condition"
+      title="msg://viewAuditRecordListView.title"
+      focusComponent="viewAuditRecordsDataGrid">
+    <data>
+        <collection id="viewAuditRecordsDc"
+                    class="com.company.viewaudit.entity.ViewAuditRecord">
+            <fetchPlan extends="_base"/>
+            <loader id="viewAuditRecordsDl" readOnly="true">
+                <query>
+                    <![CDATA[select e from va_ViewAuditRecord e]]>
+                </query>
+            </loader>
+        </collection>
+    </data>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+        <urlQueryParameters>
+            <genericFilter component="genericFilter"/>
+            <pagination component="pagination"/>
+        </urlQueryParameters>
+    </facets>
+    <actions>
+        <action id="selectAction" type="lookup_select"/>
+        <action id="discardAction" type="lookup_discard"/>
+    </actions>
+    <layout alignItems="STRETCH"
+            padding="false" spacing="false"
+            expand="contentBox">
+        <vbox id="contentBox" classNames="overflow-auto">
+            <genericFilter id="genericFilter"
+                           dataLoader="viewAuditRecordsDl">
+                <properties include=".*"/>
+            </genericFilter>
+            <hbox id="buttonsPanel" classNames="buttons-panel">
+                <startSlot>
+                    <button id="readButton" action="viewAuditRecordsDataGrid.readAction"/>
+                    <button id="removeButton" action="viewAuditRecordsDataGrid.removeAction"/>
+                </startSlot>
+                <endSlot>
+                    <simplePagination id="pagination" dataLoader="viewAuditRecordsDl"/>
+                </endSlot>
+            </hbox>
+            <dataGrid id="viewAuditRecordsDataGrid"
+                      width="100%"
+                      minHeight="20em"
+                      dataContainer="viewAuditRecordsDc"
+                      columnReorderingAllowed="true" selectionMode="MULTI">
+                <actions>
+                    <action id="readAction" type="list_read"/>
+                    <action id="removeAction" type="list_remove"/>
+                </actions>
+                <columns resizable="true">
+                    <column property="viewId"/>
+                    <column property="username"/>
+                    <column property="accessingTimestamp"/>
+                </columns>
+            </dataGrid>
+        </vbox>
+        <hbox id="lookupActions" visible="false"
+              classNames="px-m py-s bg-contrast-5">
+            <button id="selectButton" action="selectAction"/>
+            <button id="discardButton" action="discardAction"/>
+        </hbox>
+    </layout>
+</view>
